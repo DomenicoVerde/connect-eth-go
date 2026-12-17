@@ -2,6 +2,7 @@ package connecteth
 
 import (
 	"errors"
+	"fmt"
 	"net/http"
 
 	"github.com/quic-go/quic-go/http3"
@@ -25,6 +26,10 @@ func (s *Proxy) Proxy(w http.ResponseWriter, _ *Request) (*Conn, error) {
 	// Ethernet proxy response (Sec. 4.5, 8)
 	w.Header().Set(http3.CapsuleProtocolHeader, capsuleProtocolHeaderValue)
 	w.WriteHeader(http.StatusOK)
+	// Since quic-go v0.66.0, HTTPStream doesn't send the response header: it must be flushed explicitly.
+	if err := http.NewResponseController(w).Flush(); err != nil {
+		return nil, fmt.Errorf("connect-ethernet: failed to send response: %w", err)
+	}
 
 	return newProxiedConn(streamer.HTTPStream()), nil
 }

@@ -65,9 +65,9 @@ func newProxiedConn(str http3Stream) *Conn {
 // The draft doesn't define any capsule, so all capsules are unknown and silently skipped (RFC 9297, Sec. 3.2).
 func (c *Conn) readFromStream() error {
 	defer c.str.Close()
-	r := quicvarint.NewReader(c.str)
+	p := http3.NewCapsuleParser(c.str)
 	for {
-		_, cr, err := http3.ParseCapsule(r)
+		_, cr, err := p.Next()
 		if err != nil {
 			return err
 		}
