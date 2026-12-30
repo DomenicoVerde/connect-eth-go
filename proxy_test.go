@@ -3,6 +3,7 @@ package connecteth
 import (
 	"context"
 	"crypto/tls"
+	"errors"
 	"fmt"
 	"net"
 	"net/http"
@@ -128,4 +129,30 @@ func TestProxyNotHTTP3(t *testing.T) {
 	require.Empty(t, rec.Header().Get(http3.CapsuleProtocolHeader))
 	rec.WriteHeader(http.StatusNotImplemented)
 	require.Equal(t, http.StatusNotImplemented, rec.Code)
+}
+
+// failingFlushWriter is an HTTP/3 response writer that fails to send the response header,
+// e.g. because the client has already closed the connection.
+type failingFlushWriter struct {
+	*httptest.ResponseRecorder
+	flushErr error
+	hijacked bool
+}
+
+var _ http3.HTTPStreamer = &failingFlushWriter{}
+
+func (w *failingFlushWriter) FlushError() error { return w.flushErr }
+func (w *failingFlushWriter) HTTPStream() *http3.Stream {
+	w.hijacked = true
+	return nil
+}
+
+func TestProxyFailedResponse(t *testing.T) {
+	w := &failingFlushWriter{ResponseRecorder: httptest.NewRecorder(), flushErr: errors.New("connection closed")}
+	p := &Proxy{}
+	conn, err := p.Proxy(w, &Request{})
+	require.ErrorIs(t, err, w.flushErr)
+	require.ErrorContains(t, err, "connect-ethernet: failed to send response")
+	require.Nil(t, conn)
+	require.False(t, w.hijacked, "the stream must not be used if the response was not sent")
 }
