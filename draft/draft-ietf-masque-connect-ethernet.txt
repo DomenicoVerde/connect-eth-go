@@ -4,12 +4,12 @@
 
 Multiplexed Application Substrate over QUIC Encryption      A. R. Sedeño
 Internet-Draft                                                Google LLC
-Intended status: Standards Track                       30 September 2026
-Expires: 3 April 2027
+Intended status: Standards Track                         16 October 2026
+Expires: 19 April 2027
 
 
                     Proxying Ethernet Frames in HTTP
-                 draft-ietf-masque-connect-ethernet-15
+                 draft-ietf-masque-connect-ethernet-18
 
 Abstract
 
@@ -18,7 +18,8 @@ Abstract
    of Layer 3.  More specifically, this document defines a protocol that
    allows an HTTP client to create a tunnel to exchange Layer 2 Ethernet
    frames through an HTTP server with an attached physical or virtual
-   Ethernet segment.
+   Ethernet segment.  The protocol does not guarantee in-order frame
+   delivery.
 
 About This Document
 
@@ -52,10 +53,9 @@ Status of This Memo
 
 
 
-
-Sedeño                    Expires 3 April 2027                  [Page 1]
+Sedeño                    Expires 19 April 2027                 [Page 1]
 
-Internet-Draft              CONNECT-ETHERNET              September 2026
+Internet-Draft              CONNECT-ETHERNET                October 2026
 
 
    Internet-Drafts are draft documents valid for a maximum of six months
@@ -63,7 +63,7 @@ Internet-Draft              CONNECT-ETHERNET              September 2026
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 3 April 2027.
+   This Internet-Draft will expire on 19 April 2027.
 
 Copyright Notice
 
@@ -109,9 +109,9 @@ Table of Contents
 
 
 
-Sedeño                    Expires 3 April 2027                  [Page 2]
+Sedeño                    Expires 19 April 2027                 [Page 2]
 
-Internet-Draft              CONNECT-ETHERNET              September 2026
+Internet-Draft              CONNECT-ETHERNET                October 2026
 
 
    Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  20
@@ -132,9 +132,9 @@ Internet-Draft              CONNECT-ETHERNET              September 2026
    in the HTTP connection can then relay Ethernet frames to and from a
    local or virtual interface.  This can be used by a node to support
    remote bridging of two Ethernet broadcast domains to establish a
-   Layer 2 VPN.  This can simplify connectivity to network-connected
-   appliances that are configured to only interact with peers connected
-   to the same Ethernet broadcast domain.
+   Layer 2 VPN (L2VPN).  This can simplify connectivity to network-
+   connected appliances that are configured to only interact with peers
+   connected to the same Ethernet broadcast domain.
 
    This protocol supports all existing versions of HTTP by using HTTP
    Datagrams [HTTP-DGRAM].  When using HTTP/2 [HTTP/2] or HTTP/3
@@ -144,7 +144,12 @@ Internet-Draft              CONNECT-ETHERNET              September 2026
 
    This protocol necessarily incurs additional encapsulation overhead.
    When possible, users should use higher-level proxying protocols, such
-   as [CONNECT-IP] or [CONNECT-UDP].
+   as [CONNECT-IP] or [CONNECT-UDP].  Furthermore, because frames are
+   tunneled over HTTP and may be carried over unreliable, out-of-order
+   datagram transports, applications or protocols that require strict
+   in-order frame delivery, lossless transmission, or real-time delivery
+   guarantees should not be expected to function properly over this
+   protocol.
 
 2.  Conventions and Definitions
 
@@ -157,18 +162,18 @@ Internet-Draft              CONNECT-ETHERNET              September 2026
    In this document, the term "Ethernet proxy" refers to the HTTP server
    that responds to the Ethernet proxying request.  The term "client" is
    used in the HTTP sense; the client constructs the Ethernet proxying
+
+
+
+Sedeño                    Expires 19 April 2027                 [Page 3]
+
+Internet-Draft              CONNECT-ETHERNET                October 2026
+
+
    request.  If there are HTTP intermediaries (as defined in Section 3.7
    of [HTTP]) between the client and the Ethernet proxy, those are
    referred to as "intermediaries" in this document.  The term "Ethernet
    proxying endpoints" refers to both the client and the Ethernet proxy.
-
-
-
-
-Sedeño                    Expires 3 April 2027                  [Page 3]
-
-Internet-Draft              CONNECT-ETHERNET              September 2026
-
 
    This document uses terminology from [QUIC].  Where this document
    defines protocol types, the definition format uses the notation from
@@ -212,19 +217,17 @@ Internet-Draft              CONNECT-ETHERNET              September 2026
    *  The path component of the URI Template MUST start with a slash
       "/".
 
+
+
+
+
+Sedeño                    Expires 19 April 2027                 [Page 4]
+
+Internet-Draft              CONNECT-ETHERNET                October 2026
+
+
    *  All template variables MUST be within the path or query components
       of the URI.
-
-
-
-
-
-
-
-Sedeño                    Expires 3 April 2027                  [Page 4]
-
-Internet-Draft              CONNECT-ETHERNET              September 2026
-
 
    *  The URI Template MUST NOT contain any non-ASCII Unicode characters
       and MUST only contain ASCII characters in the range 0x21-0x7E
@@ -271,16 +274,17 @@ Internet-Draft              CONNECT-ETHERNET              September 2026
    *  If the recipient is configured to use another HTTP proxy, it will
       act as an intermediary by forwarding the request to another HTTP
       server.  Note that such intermediaries may need to re-encode the
+
+
+
+Sedeño                    Expires 19 April 2027                 [Page 5]
+
+Internet-Draft              CONNECT-ETHERNET                October 2026
+
+
       request if they forward it using a version of HTTP that is
       different from the one used to receive it, as the request encoding
       differs by version (see below).
-
-
-
-Sedeño                    Expires 3 April 2027                  [Page 5]
-
-Internet-Draft              CONNECT-ETHERNET              September 2026
-
 
    *  Otherwise, the recipient will act as an Ethernet proxy.  The
       Ethernet proxy can choose to reject the Ethernet proxying request
@@ -327,16 +331,14 @@ Internet-Draft              CONNECT-ETHERNET              September 2026
    Upgrade: connect-ethernet
    Capsule-Protocol: ?1
 
-                     Figure 1: Example HTTP/1.1 Request
 
 
-
-
-
-Sedeño                    Expires 3 April 2027                  [Page 6]
+Sedeño                    Expires 19 April 2027                 [Page 6]
 
-Internet-Draft              CONNECT-ETHERNET              September 2026
+Internet-Draft              CONNECT-ETHERNET                October 2026
 
+
+                     Figure 1: Example HTTP/1.1 Request
 
 4.3.  HTTP/1.1 Response
 
@@ -383,16 +385,18 @@ Internet-Draft              CONNECT-ETHERNET              September 2026
    *  The :authority pseudo-header field SHALL contain the authority of
       the Ethernet proxy.
 
+
+
+
+
+Sedeño                    Expires 19 April 2027                 [Page 7]
+
+Internet-Draft              CONNECT-ETHERNET                October 2026
+
+
    *  The :path and :scheme pseudo-header fields SHALL NOT be empty.
       Their values SHALL contain the scheme and path from the configured
       URI Template; see Section 3.
-
-
-
-Sedeño                    Expires 3 April 2027                  [Page 7]
-
-Internet-Draft              CONNECT-ETHERNET              September 2026
-
 
    An Ethernet proxying request that does not conform to these
    restrictions is malformed; see Section 8.1.1 of [HTTP/2] and
@@ -441,13 +445,9 @@ Internet-Draft              CONNECT-ETHERNET              September 2026
 
 
 
-
-
-
-
-Sedeño                    Expires 3 April 2027                  [Page 8]
+Sedeño                    Expires 19 April 2027                 [Page 8]
 
-Internet-Draft              CONNECT-ETHERNET              September 2026
+Internet-Draft              CONNECT-ETHERNET                October 2026
 
 
 5.  Context Identifiers
@@ -501,9 +501,9 @@ Internet-Draft              CONNECT-ETHERNET              September 2026
 
 
 
-Sedeño                    Expires 3 April 2027                  [Page 9]
+Sedeño                    Expires 19 April 2027                 [Page 9]
 
-Internet-Draft              CONNECT-ETHERNET              September 2026
+Internet-Draft              CONNECT-ETHERNET                October 2026
 
 
    Ethernet Proxying HTTP Datagram Payload {
@@ -557,9 +557,9 @@ Internet-Draft              CONNECT-ETHERNET              September 2026
 
 
 
-Sedeño                    Expires 3 April 2027                 [Page 10]
+Sedeño                    Expires 19 April 2027                [Page 10]
 
-Internet-Draft              CONNECT-ETHERNET              September 2026
+Internet-Draft              CONNECT-ETHERNET                October 2026
 
 
 7.  Ethernet Frame Handling
@@ -582,7 +582,7 @@ Internet-Draft              CONNECT-ETHERNET              September 2026
    When bridging Ethernet segments, undetected forwarding loops can lead
    to broadcast storms that exhaust tunnel capacity, cause congestion
    and Ethernet frame loss, and disrupt tunneled control protocols.
-   Implementations that bridge Ethernet segments SHOULD employ loop
+   Implementations that bridge Ethernet segments MUST employ loop
    prevention mechanisms, such as the Spanning Tree Protocol (STP) or
    Rapid Spanning Tree Protocol (RSTP) [IEEE802.1Q], unless they
    delegate that responsibility to another component such as an
@@ -604,7 +604,7 @@ Internet-Draft              CONNECT-ETHERNET              September 2026
 8.1.  Remote Access L2VPN
 
    The following example shows a point to point VPN setup where a client
-   appears to be connected to a remote Layer 2 network.
+   appears to be connected to a remote Ethernet broadcast domain.
 
 
 
@@ -613,14 +613,14 @@ Internet-Draft              CONNECT-ETHERNET              September 2026
 
 
 
-Sedeño                    Expires 3 April 2027                 [Page 11]
+Sedeño                    Expires 19 April 2027                [Page 11]
 
-Internet-Draft              CONNECT-ETHERNET              September 2026
+Internet-Draft              CONNECT-ETHERNET                October 2026
 
 
    +--------+                    +--------+            +---> HOST 1
-   |        +--------------------+   L2   |  Layer 2   |
-   | Client |<--Layer 2 Tunnel---|  Proxy +------------+---> HOST 2
+   |        +--------------------+Ethernet|  Ethernet  |
+   | Client |<--Ethernet Tunnel--|  Proxy +------------+---> HOST 2
    |        +--------------------+        |  Broadcast |
    +--------+                    +--------+  Domain    +---> HOST 3
 
@@ -669,9 +669,9 @@ Internet-Draft              CONNECT-ETHERNET              September 2026
 
 
 
-Sedeño                    Expires 3 April 2027                 [Page 12]
+Sedeño                    Expires 19 April 2027                [Page 12]
 
-Internet-Draft              CONNECT-ETHERNET              September 2026
+Internet-Draft              CONNECT-ETHERNET                October 2026
 
 
 8.2.  Site-to-Site L2VPN
@@ -680,17 +680,17 @@ Internet-Draft              CONNECT-ETHERNET              September 2026
    joins a locally attached broadcast domain to a remote broadcast
    domain through the Proxy.
 
-            +--------+               +--------+
-            |        +---------------+   L2   |
-            | Client |---L2 Tunnel---|  Proxy |
-            |        +---------------+        |
-            +-+------+               +------+-+
-              |                             |
-   HOST A <---+ Layer 2             Layer 2 +---> HOST 1
-              | Broadcast         Broadcast |
-   HOST B <---+ Domain               Domain +---> HOST 2
-              |                             |
-   HOST C <---+                             +---> HOST 3
+            +--------+                 +--------+
+            |        +-----------------+Ethernet|
+            | Client |-Ethernet Tunnel-|  Proxy |
+            |        +-----------------+        |
+            +-+------+                 +------+-+
+              |                               |
+   HOST A <---+ Ethernet             Ethernet +---> HOST 1
+              | Broadcast           Broadcast |
+   HOST B <---+ Domain                 Domain +---> HOST 2
+              |                               |
+   HOST C <---+                               +---> HOST 3
 
                     Figure 8: Site-to-site L2VPN Example
 
@@ -725,9 +725,9 @@ Internet-Draft              CONNECT-ETHERNET              September 2026
 
 
 
-Sedeño                    Expires 3 April 2027                 [Page 13]
+Sedeño                    Expires 19 April 2027                [Page 13]
 
-Internet-Draft              CONNECT-ETHERNET              September 2026
+Internet-Draft              CONNECT-ETHERNET                October 2026
 
 
    mechanisms.  This can reduce performance, as both can sometimes
@@ -748,13 +748,13 @@ Internet-Draft              CONNECT-ETHERNET              September 2026
    DATAGRAM frames cannot be fragmented, they can only carry Ethernet
    frames up to the maximum QUIC DATAGRAM payload size minus HTTP
    Datagram framing overhead (see Section 6).  Implementations MAY rely
-   on [QUIC]'s use of [DPLPMTUD] to probe and discover the PMTU over the
-   connection's lifetime, and adjust any associated interface MTU as
-   needed.  If an arriving Ethernet frame exceeds the available capacity
-   of a QUIC DATAGRAM frame, the endpoint MUST drop the frame and MUST
-   NOT send it in a DATAGRAM capsule (see Section 3.5 of [HTTP-DGRAM]).
-   Furthermore, the UDP packets carrying these frames could be reordered
-   by the network.
+   on [QUIC]'s use of [DPLPMTUD] to probe and discover the Path MTU
+   (PMTU) over the connection's lifetime, and adjust any associated
+   interface MTU as needed.  If an arriving Ethernet frame exceeds the
+   available capacity of a QUIC DATAGRAM frame, the endpoint MUST drop
+   the frame and MUST NOT send it in a DATAGRAM capsule (see Section 3.5
+   of [HTTP-DGRAM]).  Furthermore, the UDP packets carrying these frames
+   could be reordered by the network.
 
    When using HTTP/1.1 or HTTP/2, and when using HTTP/3 without the QUIC
    Datagram extension [QUIC-DGRAM], Ethernet frames are transmitted in
@@ -766,7 +766,7 @@ Internet-Draft              CONNECT-ETHERNET              September 2026
    Regardless of the operating mode, if a decapsulated Ethernet frame
    exceeds the maximum frame size supported by the egress interface,
    destination network, or receiving endpoint, the frame MUST be
-   dropped.  Implementations SHOULD maintain a counter of dropped
+   dropped.  Implementations should maintain a counter of dropped
    oversized frames.
 
    Implementations SHOULD NOT intentionally reorder Ethernet frames, but
@@ -781,9 +781,9 @@ Internet-Draft              CONNECT-ETHERNET              September 2026
 
 
 
-Sedeño                    Expires 3 April 2027                 [Page 14]
+Sedeño                    Expires 19 April 2027                [Page 14]
 
-Internet-Draft              CONNECT-ETHERNET              September 2026
+Internet-Draft              CONNECT-ETHERNET                October 2026
 
 
 9.2.  IEEE 802.1Q tagging
@@ -837,9 +837,9 @@ Internet-Draft              CONNECT-ETHERNET              September 2026
 
 
 
-Sedeño                    Expires 3 April 2027                 [Page 15]
+Sedeño                    Expires 19 April 2027                [Page 15]
 
-Internet-Draft              CONNECT-ETHERNET              September 2026
+Internet-Draft              CONNECT-ETHERNET                October 2026
 
 
    Ethernet proxying endpoints might be configured to limit forwarding
@@ -893,9 +893,9 @@ Internet-Draft              CONNECT-ETHERNET              September 2026
 
 
 
-Sedeño                    Expires 3 April 2027                 [Page 16]
+Sedeño                    Expires 19 April 2027                [Page 16]
 
-Internet-Draft              CONNECT-ETHERNET              September 2026
+Internet-Draft              CONNECT-ETHERNET                October 2026
 
 
 12.1.  Normative References
@@ -949,9 +949,9 @@ Internet-Draft              CONNECT-ETHERNET              September 2026
 
 
 
-Sedeño                    Expires 3 April 2027                 [Page 17]
+Sedeño                    Expires 19 April 2027                [Page 17]
 
-Internet-Draft              CONNECT-ETHERNET              September 2026
+Internet-Draft              CONNECT-ETHERNET                October 2026
 
 
    [IEEE802.3]
@@ -1005,9 +1005,9 @@ Internet-Draft              CONNECT-ETHERNET              September 2026
 
 
 
-Sedeño                    Expires 3 April 2027                 [Page 18]
+Sedeño                    Expires 19 April 2027                [Page 18]
 
-Internet-Draft              CONNECT-ETHERNET              September 2026
+Internet-Draft              CONNECT-ETHERNET                October 2026
 
 
    [CONNECT-UDP]
@@ -1061,9 +1061,9 @@ Internet-Draft              CONNECT-ETHERNET              September 2026
 
 
 
-Sedeño                    Expires 3 April 2027                 [Page 19]
+Sedeño                    Expires 19 April 2027                [Page 19]
 
-Internet-Draft              CONNECT-ETHERNET              September 2026
+Internet-Draft              CONNECT-ETHERNET                October 2026
 
 
    [UDP-USAGE]
@@ -1080,7 +1080,8 @@ Acknowledgments
    Schinazi for their advice while preparing this document, and Etienne
    Dechamps for useful discussion on the subject material.
    Additionally, Mirja Kühlewind, Magnus Westerlund, Martin Thompson,
-   and Gorry Fairhurst provided valuable feedback on the document.
+   Gorry Fairhurst, and Ketan Talaulikar provided valuable feedback on
+   the document.
 
 Author's Address
 
@@ -1116,5 +1117,4 @@ Author's Address
 
 
 
-
-Sedeño                    Expires 3 April 2027                 [Page 20]
+Sedeño                    Expires 19 April 2027                [Page 20]

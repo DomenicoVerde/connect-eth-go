@@ -7,7 +7,7 @@
 
 [*connect-eth-go*](https://github.com/DomenicoVerde/connect-eth-go) is an implementation of the 
 [draft-ietf-masque-connect-ethernet](https://datatracker.ietf.org/doc/draft-ietf-masque-connect-ethernet/), 
-allowing the proxying of Ethernet frames via QUIC and HTTP/3. It is currently updated to version 15 of the draft.
+allowing the proxying of Ethernet frames via QUIC and HTTP/3. It is currently updated to version 18 of the draft.
 
 The project is entirely based on [quic-go](https://github.com/quic-go/quic-go), and provides both a client and 
 a proxy implementation. Dockerized versions of client, proxy, and server are provided
@@ -17,13 +17,14 @@ under the [examples](examples) directory.
 
 At this point, it supports the following use cases:
 * Remote Access L2 VPN, see 
-[Section 8.1](https://www.ietf.org/archive/id/draft-ietf-masque-connect-ethernet-15.html#section-8.1)
+[Section 8.1](https://www.ietf.org/archive/id/draft-ietf-masque-connect-ethernet-18.html#section-8.1)
 * Site-to-Site L2 VPN, see
-[Section 8.2](https://www.ietf.org/archive/id/draft-ietf-masque-connect-ethernet-15.html#section-8.2)
+[Section 8.2](https://www.ietf.org/archive/id/draft-ietf-masque-connect-ethernet-18.html#section-8.2)
 
 VLANs are supported as well: IEEE 802.1Q tagged frames are transparently forwarded through the tunnel, see
-[Section 9.2](https://www.ietf.org/archive/id/draft-ietf-masque-connect-ethernet-15.html#section-9.2).
-To avoid loops, it is also recommended to enable the Spanning Tree Protocol (STP) on the bridged Ethernet segments.
+[Section 9.2](https://www.ietf.org/archive/id/draft-ietf-masque-connect-ethernet-18.html#section-9.2).
+When bridging Ethernet segments, a loop prevention mechanism such as the Spanning Tree Protocol (STP) must be
+enabled, unless the topology is known to be loop-free, see [Section 7](https://www.ietf.org/archive/id/draft-ietf-masque-connect-ethernet-18.html#section-7).
 Check captures under the [pcaps](pcaps) directory to verify compliance with the draft.
 
 ### Decrypting packet captures

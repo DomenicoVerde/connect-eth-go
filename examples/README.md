@@ -11,7 +11,7 @@ A client, a proxy and a server, each in its own Docker container, emulating the 
 * the **server** is a plain host on the server network.
 
 STP is disabled on the proxy bridge: in this topology each client is a leaf, so no loops can occur.
-It should be enabled when bridging Ethernet segments with redundant paths (e.g. Site-to-Site L2 VPN).
+It must be enabled when bridging Ethernet segments with redundant paths (e.g. Site-to-Site L2 VPN).
 
 ## How to run:
 
