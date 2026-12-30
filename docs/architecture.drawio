@@ -1,0 +1,154 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="architecture" name="Architecture">
+    <mxGraphModel dx="1000" dy="600" grid="1" gridSize="5" guides="1" tooltips="1" connect="1" arrows="0" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="520" math="0" shadow="0" adaptiveColors="none">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="client1" value="&lt;b&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:17px;color:light-dark(#1f2328,#e6edf3)&quot;&gt;Client 1&lt;/font&gt;&lt;/b&gt;" style="rounded=1;absoluteArcSize=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=light-dark(#f6f8fa,#151b23);strokeColor=light-dark(#8c959f,#3d444d);strokeWidth=1.5;container=1;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=6;align=left;spacingLeft=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="40" width="270" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="client1-tap" value="&lt;font face=&quot;Courier New&quot; style=&quot;font-size:14px;color:light-dark(#1f2328,#e6edf3)&quot;&gt;tap0&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size:11px;color:light-dark(#59636e,#9198a1)&quot;&gt;198.51.100.10&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size:11px;color:light-dark(#59636e,#9198a1)&quot;&gt;2001:db8:2::10&lt;/font&gt;" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=light-dark(#dafbe1,#0f2a1a);strokeColor=light-dark(#1a7f37,#3fb950);strokeWidth=1.5;" vertex="1" parent="client1">
+          <mxGeometry x="15" y="40" width="130" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="client1-lib" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:14px;color:light-dark(#1f2328,#e6edf3)&quot;&gt;connect-eth&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size:12px;color:light-dark(#59636e,#9198a1)&quot;&gt;Dial()&lt;/font&gt;" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=light-dark(#ddf4ff,#0c2d4b);strokeColor=light-dark(#0969da,#4493f8);strokeWidth=1.5;" vertex="1" parent="client1">
+          <mxGeometry x="165" y="46" width="95" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="client2" value="&lt;b&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:17px;color:light-dark(#1f2328,#e6edf3)&quot;&gt;Client 2&lt;/font&gt;&lt;/b&gt;" style="rounded=1;absoluteArcSize=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=light-dark(#f6f8fa,#151b23);strokeColor=light-dark(#8c959f,#3d444d);strokeWidth=1.5;container=1;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=6;align=left;spacingLeft=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="185" width="270" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="client2-tap" value="&lt;font face=&quot;Courier New&quot; style=&quot;font-size:14px;color:light-dark(#1f2328,#e6edf3)&quot;&gt;tap0&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size:11px;color:light-dark(#59636e,#9198a1)&quot;&gt;198.51.100.11&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size:11px;color:light-dark(#59636e,#9198a1)&quot;&gt;2001:db8:2::11&lt;/font&gt;" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=light-dark(#dafbe1,#0f2a1a);strokeColor=light-dark(#1a7f37,#3fb950);strokeWidth=1.5;" vertex="1" parent="client2">
+          <mxGeometry x="15" y="40" width="130" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="client2-lib" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:14px;color:light-dark(#1f2328,#e6edf3)&quot;&gt;connect-eth&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size:12px;color:light-dark(#59636e,#9198a1)&quot;&gt;Dial()&lt;/font&gt;" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=light-dark(#ddf4ff,#0c2d4b);strokeColor=light-dark(#0969da,#4493f8);strokeWidth=1.5;" vertex="1" parent="client2">
+          <mxGeometry x="165" y="46" width="95" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="clientN" value="&lt;b&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:17px;color:light-dark(#1f2328,#e6edf3)&quot;&gt;Client N&lt;/font&gt;&lt;/b&gt;" style="rounded=1;absoluteArcSize=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=light-dark(#f6f8fa,#151b23);strokeColor=light-dark(#8c959f,#3d444d);strokeWidth=1.5;dashed=1;dashPattern=4 3;container=1;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=6;align=left;spacingLeft=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="340" width="270" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="clientN-tap" value="&lt;font face=&quot;Courier New&quot; style=&quot;font-size:14px;color:light-dark(#1f2328,#e6edf3)&quot;&gt;tap0&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size:11px;color:light-dark(#59636e,#9198a1)&quot;&gt;198.51.100.X&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size:11px;color:light-dark(#59636e,#9198a1)&quot;&gt;2001:db8:2::X&lt;/font&gt;" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=light-dark(#dafbe1,#0f2a1a);strokeColor=light-dark(#1a7f37,#3fb950);strokeWidth=1.5;" vertex="1" parent="clientN">
+          <mxGeometry x="15" y="40" width="130" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="clientN-lib" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:14px;color:light-dark(#1f2328,#e6edf3)&quot;&gt;connect-eth&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size:12px;color:light-dark(#59636e,#9198a1)&quot;&gt;Dial()&lt;/font&gt;" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=light-dark(#ddf4ff,#0c2d4b);strokeColor=light-dark(#0969da,#4493f8);strokeWidth=1.5;" vertex="1" parent="clientN">
+          <mxGeometry x="165" y="46" width="95" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="more" value="&lt;b&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:17px;color:light-dark(#59636e,#9198a1)&quot;&gt;⋮&lt;/font&gt;&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="135" y="309" width="40" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="proxy" value="&lt;b&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:17px;color:light-dark(#1f2328,#e6edf3)&quot;&gt;Proxy&lt;/font&gt;&lt;/b&gt;" style="rounded=1;absoluteArcSize=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=light-dark(#f6f8fa,#151b23);strokeColor=light-dark(#8c959f,#3d444d);strokeWidth=1.5;container=1;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=6;align=center;" vertex="1" parent="1">
+          <mxGeometry x="470" y="20" width="360" height="455" as="geometry" />
+        </mxCell>
+        <mxCell id="proxy-lib" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:14px;color:light-dark(#1f2328,#e6edf3)&quot;&gt;connect-eth&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size:12px;color:light-dark(#59636e,#9198a1)&quot;&gt;ParseRequest()&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size:12px;color:light-dark(#59636e,#9198a1)&quot;&gt;Proxy()&lt;/font&gt;" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=light-dark(#ddf4ff,#0c2d4b);strokeColor=light-dark(#0969da,#4493f8);strokeWidth=1.5;" vertex="1" parent="proxy">
+          <mxGeometry x="15" y="40" width="110" height="400" as="geometry" />
+        </mxCell>
+        <mxCell id="tap1" value="&lt;font face=&quot;Courier New&quot; style=&quot;font-size:14px;color:light-dark(#1f2328,#e6edf3)&quot;&gt;tap1&lt;/font&gt;" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=light-dark(#dafbe1,#0f2a1a);strokeColor=light-dark(#1a7f37,#3fb950);strokeWidth=1.5;" vertex="1" parent="proxy">
+          <mxGeometry x="145" y="71" width="70" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="tap2" value="&lt;font face=&quot;Courier New&quot; style=&quot;font-size:14px;color:light-dark(#1f2328,#e6edf3)&quot;&gt;tap2&lt;/font&gt;" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=light-dark(#dafbe1,#0f2a1a);strokeColor=light-dark(#1a7f37,#3fb950);strokeWidth=1.5;" vertex="1" parent="proxy">
+          <mxGeometry x="145" y="216" width="70" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="tapN" value="&lt;font face=&quot;Courier New&quot; style=&quot;font-size:14px;color:light-dark(#1f2328,#e6edf3)&quot;&gt;tapN&lt;/font&gt;" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=light-dark(#dafbe1,#0f2a1a);strokeColor=light-dark(#1a7f37,#3fb950);strokeWidth=1.5;dashed=1;dashPattern=4 3;" vertex="1" parent="proxy">
+          <mxGeometry x="145" y="371" width="70" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="tapnote" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:12px;color:light-dark(#59636e,#9198a1)&quot;&gt;one TAP&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:12px;color:light-dark(#59636e,#9198a1)&quot;&gt;per client&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="proxy">
+          <mxGeometry x="140" y="118" width="80" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="br0" value="&lt;font face=&quot;Courier New&quot; style=&quot;font-size:14px;color:light-dark(#1f2328,#e6edf3)&quot;&gt;br0 (Linux bridge)&lt;/font&gt;" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=light-dark(#dafbe1,#0f2a1a);strokeColor=light-dark(#1a7f37,#3fb950);strokeWidth=1.5;horizontal=0;" vertex="1" parent="proxy">
+          <mxGeometry x="235" y="40" width="40" height="400" as="geometry" />
+        </mxCell>
+        <mxCell id="eth1" value="&lt;font face=&quot;Courier New&quot; style=&quot;font-size:14px;color:light-dark(#1f2328,#e6edf3)&quot;&gt;eth1&lt;/font&gt;" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=light-dark(#dafbe1,#0f2a1a);strokeColor=light-dark(#1a7f37,#3fb950);strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="765" y="236" width="80" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="lan-title" value="&lt;b&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:17px;color:light-dark(#1f2328,#e6edf3)&quot;&gt;Ethernet LAN&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size:11px;color:light-dark(#59636e,#9198a1)&quot;&gt;198.51.100.0/24&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size:11px;color:light-dark(#59636e,#9198a1)&quot;&gt;2001:db8:2::/64&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="872" y="20" width="126" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lan" value="" style="rounded=0;html=1;fillColor=light-dark(#1a7f37,#3fb950);strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="873.5" y="95" width="3" height="345" as="geometry" />
+        </mxCell>
+        <mxCell id="server" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:14px;color:light-dark(#1f2328,#e6edf3)&quot;&gt;Server&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size:11px;color:light-dark(#59636e,#9198a1)&quot;&gt;198.51.100.3&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size:11px;color:light-dark(#59636e,#9198a1)&quot;&gt;2001:db8:2::3&lt;/font&gt;" style="rounded=1;absoluteArcSize=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=light-dark(#f6f8fa,#151b23);strokeColor=light-dark(#8c959f,#3d444d);strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="890" y="140" width="105" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="others" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:14px;color:light-dark(#1f2328,#e6edf3)&quot;&gt;Other&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:14px;color:light-dark(#1f2328,#e6edf3)&quot;&gt;hosts&lt;/font&gt;" style="rounded=1;absoluteArcSize=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=light-dark(#f6f8fa,#151b23);strokeColor=light-dark(#8c959f,#3d444d);strokeWidth=1.5;dashed=1;dashPattern=4 3;" vertex="1" parent="1">
+          <mxGeometry x="890" y="320" width="105" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e-client1" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=light-dark(#1a7f37,#3fb950);strokeWidth=2.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="client1-tap" target="client1-lib">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="quic1" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=light-dark(#0969da,#4493f8);strokeWidth=3;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.1275;entryDx=0;entryDy=0;" edge="1" parent="1" source="client1-lib" target="proxy-lib">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-tap1" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=light-dark(#1a7f37,#3fb950);strokeWidth=2.5;exitX=1;exitY=0.1275;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="proxy-lib" target="tap1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-br1" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=light-dark(#1a7f37,#3fb950);strokeWidth=2.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.1275;entryDx=0;entryDy=0;" edge="1" parent="1" source="tap1" target="br0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-client2" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=light-dark(#1a7f37,#3fb950);strokeWidth=2.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="client2-tap" target="client2-lib">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="quic2" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=light-dark(#0969da,#4493f8);strokeWidth=3;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.49;entryDx=0;entryDy=0;" edge="1" parent="1" source="client2-lib" target="proxy-lib">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-tap2" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=light-dark(#1a7f37,#3fb950);strokeWidth=2.5;exitX=1;exitY=0.49;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="proxy-lib" target="tap2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-br2" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=light-dark(#1a7f37,#3fb950);strokeWidth=2.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.49;entryDx=0;entryDy=0;" edge="1" parent="1" source="tap2" target="br0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-clientN" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=light-dark(#1a7f37,#3fb950);strokeWidth=2.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="clientN-tap" target="clientN-lib">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="quicN" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=light-dark(#0969da,#4493f8);strokeWidth=3;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.8775;entryDx=0;entryDy=0;dashed=1;dashPattern=3 2;" edge="1" parent="1" source="clientN-lib" target="proxy-lib">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-tapN" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=light-dark(#1a7f37,#3fb950);strokeWidth=2.5;exitX=1;exitY=0.8775;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;dashPattern=3 2;" edge="1" parent="1" source="proxy-lib" target="tapN">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-brN" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=light-dark(#1a7f37,#3fb950);strokeWidth=2.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.8775;entryDx=0;entryDy=0;dashed=1;dashPattern=3 2;" edge="1" parent="1" source="tapN" target="br0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-eth1" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=light-dark(#1a7f37,#3fb950);strokeWidth=2.5;exitX=1;exitY=0.49;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="br0" target="eth1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-lan" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=light-dark(#1a7f37,#3fb950);strokeWidth=2.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.466667;entryDx=0;entryDy=0;" edge="1" parent="1" source="eth1" target="lan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-server" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=light-dark(#1a7f37,#3fb950);strokeWidth=2.5;exitX=1;exitY=0.231884;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="lan" target="server">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-others" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=light-dark(#1a7f37,#3fb950);strokeWidth=2.5;exitX=1;exitY=0.73913;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;dashPattern=3 2;" edge="1" parent="1" source="lan" target="others">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="quic1-label" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:14px;color:light-dark(#1f2328,#e6edf3)&quot;&gt;QUIC · HTTP/3&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="312" y="85" width="140" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="quic2-label" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:14px;color:light-dark(#1f2328,#e6edf3)&quot;&gt;QUIC · HTTP/3&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="312" y="230" width="140" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="quicN-label" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:14px;color:light-dark(#1f2328,#e6edf3)&quot;&gt;QUIC · HTTP/3&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="312" y="385" width="140" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="quic-note" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:12px;color:light-dark(#59636e,#9198a1)&quot;&gt;Extended CONNECT&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size:12px;color:light-dark(#59636e,#9198a1)&quot;&gt;connect-ethernet&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:12px;color:light-dark(#59636e,#9198a1)&quot;&gt;Ethernet frames in&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:12px;color:light-dark(#59636e,#9198a1)&quot;&gt;HTTP Datagrams&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="312" y="119" width="140" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-quic" value="" style="endArrow=none;html=1;strokeColor=light-dark(#0969da,#4493f8);strokeWidth=3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="20" y="500" as="sourcePoint" />
+            <mxPoint x="60" y="500" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-quic-text" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:12px;color:light-dark(#1f2328,#e6edf3)&quot;&gt;QUIC connection (one per client)&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="68" y="490" width="215" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-eth" value="" style="endArrow=none;html=1;strokeColor=light-dark(#1a7f37,#3fb950);strokeWidth=2.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="300" y="500" as="sourcePoint" />
+            <mxPoint x="340" y="500" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-eth-text" value="&lt;font face=&quot;Helvetica&quot; style=&quot;font-size:12px;color:light-dark(#1f2328,#e6edf3)&quot;&gt;Ethernet frames — clients get addresses on the LAN, and reach each other through br0&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="348" y="490" width="645" height="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
